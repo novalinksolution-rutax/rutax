@@ -118,7 +118,7 @@ import { jobGenerarPeriodosSuscripcion } from "@/modules/plataforma/jobs/generar
 // Aplica downgrades de plan diferidos (F2, item I) — cron 05:00, antes de generar-periodos (06:00)
 import { jobAplicarCambiosPlan } from "@/modules/plataforma/jobs/aplicar-cambios-plan";
 // Watchdog de salud del sistema (telemetría de crons + backlog + integridad) — QW3/QW6
-import { jobVerificarSalud } from "@/modules/plataforma/jobs/verificar-salud";
+// import { jobVerificarSalud } from "@/modules/plataforma/jobs/verificar-salud"; // pausado, ver más abajo
 // Morosidad de suscripción — marca períodos vencidos + alerta (item 2)
 import { jobMarcarMorosidad } from "@/modules/plataforma/jobs/marcar-morosidad";
 // Auto-cobro de período por mandato Fintoc (F1-E)
@@ -207,8 +207,10 @@ const funciones = [
   // Jobs Plataforma — suscripciones de couriers a Rutax (backstage financiero)
   jobGenerarPeriodosSuscripcion,
   jobAplicarCambiosPlan,
-  // Watchdog de salud del sistema — crons stale, backlog y líneas huérfanas (cron horario)
-  jobVerificarSalud,
+  // PAUSADO (2026-11-30): el watchdog `plataforma/verificarSalud` llenaba Sentry de
+  // ruido mientras el sistema no está productivo. Para reactivarlo: descomentar el
+  // import de arriba y esta línea (Inngest lo vuelve a registrar al sincronizar).
+  // jobVerificarSalud,
   // Morosidad de suscripción — marca períodos vencidos + alerta (cron diario 08:00)
   jobMarcarMorosidad,
   // Auto-cobro de período por mandato Fintoc (F1-E) — evento plataforma/suscripcion.periodo-generado
